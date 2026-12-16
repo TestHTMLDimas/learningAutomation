@@ -1,15 +1,15 @@
-package pageObject.pageObjectTaskTwo;
+package allure.pageObjectTaskTwo;
 
+import allure.pageObjectTaskOne.TestConfig;
 import com.codeborne.selenide.SelenideElement;
-import pageObject.pageObjectTaskOne.TestConfig;
+import io.qameta.allure.Step;
 
 import java.security.SecureRandom;
-import java.util.concurrent.ThreadLocalRandom;
 
+import static allure.pageObjectTaskOne.AdminPage.login;
 import static com.codeborne.selenide.Condition.*;
 import static com.codeborne.selenide.Selenide.*;
-import static pageObject.pageObjectTaskOne.AdminPage.login;
-import static com.codeborne.selenide.Selenide.$$;
+
 
 
 public class MainPage {
@@ -17,7 +17,6 @@ public class MainPage {
     static public TestConfig CONFIG = TestConfig.INSTANCE;
 
     static public String name = CONFIG.starterProductName();
-    static public int generateNumber = ThreadLocalRandom.current().nextInt(1, 101);
 
     public static String CHARS =
             "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
@@ -63,6 +62,7 @@ public class MainPage {
         signIn.click();
     }
 
+    @Step("Многократный клик по кнопке с колличеством {countClick}")
     static public void manyClick(Integer countClick) {
         for (int i = 0; i < countClick; i++) {
             lastCard.click();
@@ -93,6 +93,7 @@ public class MainPage {
         }
     }
 
+    @Step("Обновление первого товара")
     public ProductUpdateResult updateFirstProductPrice(int generateNumber) {
 
         SelenideElement firstRowElement = $$(GET_ELEMENT).first();
@@ -107,6 +108,7 @@ public class MainPage {
         return new ProductUpdateResult(productName, expectedPrice);
     }
 
+    @Step("Проверка изменения цены товара  с название {productName}")
     public static SelenideElement productInCart(String productName) {
         return $$(PRODUCT_CARD).find(attribute(DATA_NAME, productName))
                 .$(PRICE);

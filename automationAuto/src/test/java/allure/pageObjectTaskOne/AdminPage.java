@@ -1,4 +1,4 @@
-package pageObject.pageObjectTaskOne;
+package allure.pageObjectTaskOne;
 
 import com.codeborne.selenide.SelenideElement;
 

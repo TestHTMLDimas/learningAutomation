@@ -1,9 +1,7 @@
 plugins {
     id("java")
+    id("io.qameta.allure") version "2.12.0"
 }
-
-group = "org.example"
-version = "1.0-SNAPSHOT"
 
 repositories {
     mavenCentral()
@@ -12,6 +10,11 @@ repositories {
 dependencies {
     testImplementation(platform("org.junit:junit-bom:5.10.0"))
     testImplementation("org.junit.jupiter:junit-jupiter")
+    testImplementation("io.qameta.allure:allure-junit5:2.29.1")
+
+    implementation("io.qameta.allure:allure-selenide:2.29.1")
+    implementation("io.qameta.allure:allure-rest-assured:2.29.1")
+
     implementation("org.assertj:assertj-core:3.27.7")
     implementation("com.fasterxml.jackson.core:jackson-databind:2.22.3")
     implementation("io.rest-assured:rest-assured:6.2.0")
@@ -20,33 +23,31 @@ dependencies {
     implementation("org.aeonbits.owner:owner:1.0.12")
 }
 
-tasks.test {
-    useJUnitPlatform()
+allure {
+    version.set("2.29.0")
+    adapter {
+        autoconfigure.set(true)
+        aspectjWeaver.set(true)
+    }
 }
 
+
 tasks.test {
-    useJUnitPlatform()
+    useJUnitPlatform {
+        providers.gradleProperty("testTags").orNull?.let { tags ->
+            includeTags(*tags.split(",").map(String::trim).toTypedArray())
+        }
+    }
     finalizedBy("printAfterTests")
 }
 
 tasks.register("runAllTests") {
     group = "verification"
-
     dependsOn(tasks.test)
-}
-
-tasks.test {
-    useJUnitPlatform {
-        val tags = providers.gradleProperty("testTags").orNull
-        if (tags != null) {
-            includeTags(*tags.split(",").map { it.trim() }.toTypedArray())
-        }
-    }
 }
 
 tasks.register("printAfterTests") {
     group = "verification"
-
     doLast {
         println("Test run is over")
     }

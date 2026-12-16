@@ -1,7 +1,7 @@
-package projectConfiguration.api;
+package allure.pageObjectTaskOne;
 
+import io.qameta.allure.Step;
 import io.restassured.http.ContentType;
-import projectConfiguration.TestConfig;
 
 import static io.restassured.RestAssured.given;
 
@@ -12,6 +12,7 @@ public class ApiMethods {
     public record PostGoodsAdd(String name, Double price) {
     }
 
+    @Step("Создание товара {name} по цене {price}")
     public static long productCreation(String name, double price) {
         return given()
                 .baseUri(CONFIG.apiUrl())
@@ -28,6 +29,7 @@ public class ApiMethods {
                 .getLong("data.id");
     }
 
+    @Step("Удаление товара с id={id}")
     public static void deleteProduct(Long id) {
         given()
                 .baseUri(CONFIG.apiUrl())
@@ -38,4 +40,5 @@ public class ApiMethods {
                 .then()
                 .statusCode(200);
     }
+
 }

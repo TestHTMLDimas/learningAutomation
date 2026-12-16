@@ -1,4 +1,4 @@
-package pageObject.pageObjectTaskOne;
+package allure.pageObjectTaskOne;
 
 import org.aeonbits.owner.Config;
 import org.aeonbits.owner.ConfigFactory;
